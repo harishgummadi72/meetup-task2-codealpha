@@ -4,10 +4,10 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { MeetupLogo } from './BrandMark';
 
 const HERO_IMAGE = '/src/assets/images/meetup_hero_studio_1798606646621.jpg';
-const BRUSH_RADIUS = 68;
+const BRUSH_RADIUS = 82;
 const DROP_COUNT = 128;
 const TRICKLE_COUNT = 7;
-const CLEAR_THRESHOLD = 0.34;
+const CLEAR_THRESHOLD = 0.72;
 
 interface Drop {
   x: number;
@@ -284,10 +284,10 @@ export function FogGlassEntry({
     function markCleared(x: number, y: number, radius: number) {
       const cellW = width / GRID_COLS;
       const cellH = height / GRID_ROWS;
-      const minC = Math.max(0, Math.floor((x - radius * 0.72) / cellW));
-      const maxC = Math.min(GRID_COLS - 1, Math.floor((x + radius * 0.72) / cellW));
-      const minR = Math.max(0, Math.floor((y - radius * 0.72) / cellH));
-      const maxR = Math.min(GRID_ROWS - 1, Math.floor((y + radius * 0.72) / cellH));
+      const minC = Math.max(0, Math.floor((x - radius * 0.62) / cellW));
+      const maxC = Math.min(GRID_COLS - 1, Math.floor((x + radius * 0.62) / cellW));
+      const minR = Math.max(0, Math.floor((y - radius * 0.62) / cellH));
+      const maxR = Math.min(GRID_ROWS - 1, Math.floor((y + radius * 0.62) / cellH));
 
       for (let r = minR; r <= maxR; r++) {
         for (let c = minC; c <= maxC; c++) {
