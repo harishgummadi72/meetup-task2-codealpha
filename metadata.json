@@ -1,0 +1,6 @@
+{
+  "name": "Meetup",
+  "description": "Meet. Collaborate. Create. AI-powered real-time video conferencing, collaborative whiteboard, secure file sharing, and automated meeting notes.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

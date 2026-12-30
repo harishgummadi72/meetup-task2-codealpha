@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-lime-brand: #CFFF74;
+  --color-olive-ink: #2F3A1D;
+
+  --font-display: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Light Theme: Soft Botanical Linen (no harsh white or black, Warm Lime & Olive Ink accents) */
+:root {
+  --bg: #F3F5F0;
+  --surface: #FAFBF8;
+  --surface-solid: #FAFBF8;
+  --surface-muted: #E8EDE2;
+  --surface-hover: #DDE5D4;
+  --border: #D2DAC8;
+  --border-strong: #9BA98B;
+  --fg: #2F3A1D;
+  --fg-secondary: #4E5B38;
+  --fg-muted: #6B7855;
+  --accent: #CFFF74;
+  --accent-hover: #BEF55D;
+  --accent-ink: #2F3A1D;
+  --accent-text: #3B4D18;
+  --primary-btn-bg: #2F3A1D;
+  --primary-btn-fg: #CFFF74;
+  --primary-btn-hover: #3E4D26;
+  --nav-active-bg: #CFFF74;
+  --nav-active-fg: #2F3A1D;
+  --danger-bg: #FCEAE8;
+  --danger-border: #E5B4AE;
+  --danger-fg: #8C322A;
+  --warn-bg: #FBF2DF;
+  --warn-border: #E3C78A;
+  --warn-fg: #7C5816;
+  --scrim: rgba(47, 58, 29, 0.38);
+  --canvas-bg: #FAFBF8;
+  --canvas-grid: #CFD7C5;
+  --scroll-track: #EEF1E9;
+  --scroll-thumb: #BCC6B0;
+  --scroll-thumb-hover: #94A284;
+}
+
+/* Dark Theme: Deep Forest Slate (restful moss-olive depths, soft sage-cream text, Warm Lime highlights) */
+.dark {
+  --bg: #181F13;
+  --surface: #212A1B;
+  --surface-solid: #212A1B;
+  --surface-muted: #2B3623;
+  --surface-hover: #35422B;
+  --border: #37442D;
+  --border-strong: #566846;
+  --fg: #EDF1E6;
+  --fg-secondary: #B6C2A8;
+  --fg-muted: #8A987A;
+  --accent: #CFFF74;
+  --accent-hover: #DCFF94;
+  --accent-ink: #2F3A1D;
+  --accent-text: #CFFF74;
+  --primary-btn-bg: #CFFF74;
+  --primary-btn-fg: #2F3A1D;
+  --primary-btn-hover: #DCFF94;
+  --nav-active-bg: #CFFF74;
+  --nav-active-fg: #2F3A1D;
+  --danger-bg: #3A211F;
+  --danger-border: #7A403B;
+  --danger-fg: #F3ABA4;
+  --warn-bg: #382D18;
+  --warn-border: #785E2B;
+  --warn-fg: #F3D598;
+  --scrim: rgba(18, 24, 14, 0.72);
+  --canvas-bg: #1D2518;
+  --canvas-grid: #313D27;
+  --scroll-track: #181F13;
+  --scroll-thumb: #37442D;
+  --scroll-thumb-hover: #566846;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Theme-aware scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* Smooth circular View Transition theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Clean PDF export print stylesheet */
+@media print {
+  body {
+    background: #FAFBF8 !important;
+    color: #2F3A1D !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-surface {
+    background: #FAFBF8 !important;
+    color: #2F3A1D !important;
+    border-color: #D2DAC8 !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

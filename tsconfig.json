@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@meetup/shared": [
+        "./packages/shared/src/index.ts"
+      ],
+      "@meetup/db": [
+        "./packages/db/src/index.ts"
+      ],
+      "@meetup/db/schema": [
+        "./packages/db/src/schema.ts"
+      ],
+      "@meetup/web": [
+        "./apps/web/src/index.ts"
+      ],
+      "@meetup/server": [
+        "./apps/server/src/index.ts"
+      ]
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "exclude": ["dist"]
+}
